@@ -294,6 +294,24 @@ img, svg, canvas { display: block; max-width: 100%; }
 .button:hover::after { color: #071000; }
 .button.secondary { border-color: var(--line); background: transparent; }
 
+.version-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: .2rem .55rem;
+  border: 1px solid var(--line-bright);
+  border-radius: 999px;
+  color: var(--lime);
+  font-family: var(--mono);
+  font-size: .64rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.display-title .version-badge { margin-left: .4rem; }
+
 .status {
   display: inline-flex;
   align-items: center;

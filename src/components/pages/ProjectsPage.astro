@@ -53,6 +53,7 @@ const accentGlows: Record<Project['accent'], string> = {
         >
           <div class="project-card-top">
             <span class="project-number">{project.index}</span>
+            {project.version && <span class="version-badge">{project.version}</span>}
             <span class:list={['status', project.status]}> 
               {statusLabels[locale][project.status]}
             </span>

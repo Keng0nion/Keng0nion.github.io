@@ -21,6 +21,7 @@ const copy = {
     nextStep: 'Next step',
     source: 'View source',
     live: 'Open live project',
+    release: 'View release',
     copyCommand: 'Copy this command',
   },
   zh: {
@@ -34,6 +35,7 @@ const copy = {
     nextStep: '下一步',
     source: '查看源代码',
     live: '打开在线项目',
+    release: '查看版本发布',
     copyCommand: '复制这条命令',
   },
 } as const;
@@ -49,7 +51,10 @@ const labels = copy[locale];
     <div class="container page-hero-grid">
       <div>
         <p class="eyebrow">{labels.eyebrow}</p>
-        <h1 class="display-title">{project.name}</h1>
+        <h1 class="display-title">
+          {project.name}
+          {project.version && <span class="version-badge">{project.version}</span>}
+        </h1>
       </div>
       <div>
         <span class:list={['status', project.status]}> 
@@ -124,6 +129,11 @@ const labels = copy[locale];
         {project.homepage && (
           <a class="button" href={project.homepage} target="_blank" rel="noreferrer">
             {labels.live}
+          </a>
+        )}
+        {project.releaseUrl && (
+          <a class="button secondary" href={project.releaseUrl} target="_blank" rel="noreferrer">
+            {labels.release}
           </a>
         )}
         <a class="button secondary" href={project.github} target="_blank" rel="noreferrer">

@@ -17,6 +17,8 @@ export interface Project {
   quickStartCommand?: Localized;
   quickStartNote?: Localized;
   status: ProjectStatus;
+  version?: string;
+  releaseUrl?: string;
   github: string;
   homepage?: string;
   githubLabel?: Localized;
@@ -35,8 +37,8 @@ export const projects: Project[] = [
       zh: '一个中英双语、本地优先的平台，通过可审计、可复现的建模流程探索大肠杆菌—抗生素种群动力学。',
     },
     description: {
-      en: 'Ecolab is a bilingual, local-first workspace for learning and testing an E. coli population model. Learn / Sandbox runs antibiotic-exposure simulations; the Research Workspace imports OD600 data from JSON, CSV or Excel with exact-observation readiness checks, fits behind explicit identifiability gates, and reports convergence, parameter-boundary, sigma and profile-likelihood status instead of hiding failed fits. Profile-likelihood endpoints are solved with a deterministic root refinement rather than read off a coarse grid, and a random-intercept AR(1) block reports a dependence-aware sensitivity interval that widens, not narrows, the IID interval. Exports and research packages record versions, settings and random seeds for exact replay. The bundled 528-observation case reaches L3 calibration but keeps its negative result and labels the previously viewed holdout as a development comparison, not untouched validation.',
-      zh: 'Ecolab 是一个中英双语、本地优先的大肠杆菌种群模型学习与研究工作区。Learn / Sandbox 运行抗生素暴露模拟；Research Workspace 支持 JSON、CSV 与 Excel（.xlsx）导入 OD600 数据，显示精确观测门槛，拟合受识别性门槛约束，并如实报告收敛、参数边界、σ 与轮廓似然状态，而不是掩盖失败拟合。轮廓似然端点用确定性求根解出，而不是从粗网格上读取；AR(1)+随机截距块给出考虑相关残差的敏感性区间，方向是变宽而不是变窄。导出结果与研究包记录版本、设置和随机种子，支持精确回放。内置 528 个观测的数据案例达到 L3 校准，但保留负面结果，并把已查看的留出曲线标为开发集比较，而非未触碰验证。',
+      en: 'Ecolab is a bilingual, local-first workspace for learning and testing an E. coli population model. Learn / Sandbox runs antibiotic-exposure simulations; the Research Workspace imports OD600 data from JSON, CSV or Excel with exact-observation readiness checks, fits behind explicit identifiability gates, and reports convergence, parameter-boundary, sigma and profile-likelihood status instead of hiding failed fits. Profile-likelihood endpoints are solved with a deterministic root refinement rather than read off a coarse grid, and a random-intercept AR(1) block reports a dependence-aware sensitivity interval that widens, not narrows, the IID interval. Exports and research packages record versions, settings and random seeds for exact replay. The bundled 528-observation case reaches L3 calibration but keeps its negative result and labels the previously viewed holdout as a development comparison, not untouched validation. Version 6.2.1 adds an independent NumPy/SciPy validation program that re-implements the scientific core from the equations and cross-checks trajectories, profile likelihoods and parameter recovery against the JavaScript implementation.',
+      zh: 'Ecolab 是一个中英双语、本地优先的大肠杆菌种群模型学习与研究工作区。Learn / Sandbox 运行抗生素暴露模拟；Research Workspace 支持 JSON、CSV 与 Excel（.xlsx）导入 OD600 数据，显示精确观测门槛，拟合受识别性门槛约束，并如实报告收敛、参数边界、σ 与轮廓似然状态，而不是掩盖失败拟合。轮廓似然端点用确定性求根解出，而不是从粗网格上读取；AR(1)+随机截距块给出考虑相关残差的敏感性区间，方向是变宽而不是变窄。导出结果与研究包记录版本、设置和随机种子，支持精确回放。内置 528 个观测的数据案例达到 L3 校准，但保留负面结果，并把已查看的留出曲线标为开发集比较，而非未触碰验证。6.2.1 新增独立的 NumPy/SciPy 验证程序，从方程重新实现科学核心，并把轨迹、轮廓似然与参数恢复结果同 JavaScript 实现逐项比对。',
     },
     skills: {
       en: 'Scientific model design, data-quality reasoning, reproducible analysis, uncertainty and sensitivity evaluation, and communicating limitations honestly.',
@@ -45,6 +47,8 @@ export const projects: Project[] = [
     status: 'completed',
     github: 'https://github.com/Keng0nion/ecolab-antibiotic-modeling',
     homepage: 'https://keng0nion.github.io/ecolab-antibiotic-modeling/',
+    version: 'v6.2.1',
+    releaseUrl: 'https://github.com/Keng0nion/ecolab-antibiotic-modeling/releases/tag/v6.2.1',
     featured: true,
     accent: 'lime',
     index: '01',
